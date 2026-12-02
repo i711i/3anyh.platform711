@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة عانية | دفع مستقل لكل شخص أو دفع جماعي للعائلة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #006C35;
+            --dark-green: #004d26;
+            --light-green-bg: #eef7f2;
+            --white: #ffffff;
+            --bg-gray: #f8faf9;
+            --border-color: #dce3df;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --danger-red: #b91c1c;
+            --danger-bg: #fee2e2;
+            --shadow: 0 4px 20px rgba(0, 108, 53, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--white);
+            border-bottom: 3px solid var(--primary-green);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background-color: var(--primary-green);
+            color: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.4rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            color: var(--primary-green);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .btn-home {
+            background: var(--light-green-bg);
+            color: var(--primary-green);
+            border: 1px solid var(--primary-green);
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .btn-home:hover {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        main {
+            flex: 1;
+            max-width: 850px;
+            width: 92%;
+            margin: 2.5rem auto;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-banner {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .welcome-banner h2 {
+            color: var(--primary-green);
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-banner p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .grid-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-green);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--light-green-bg);
+            color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 1.6rem;
+        }
+
+        .action-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-main);
+        }
+
+        .action-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .my-rooms-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .my-rooms-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .my-rooms-header h3 {
+            color: var(--primary-green);
+            font-size: 1.15rem;
+        }
+
+        .my-room-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            background: var(--bg-gray);
+            transition: 0.2s;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .my-room-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .my-room-item:hover {
+            border-color: var(--primary-green);
+            background: var(--white);
+        }
+
+        .room-meta strong {
+            display: block;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        .room-meta span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .room-actions-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .panel-header h3 {
+            color: var(--primary-green);
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--white);
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(0, 108, 53, 0.1);
+        }
+
+        .mode-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mode-card {
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            background: var(--white);
+            transition: 0.2s;
+        }
+
+        .mode-card.active-mode {
+            border-color: var(--primary-green);
+            background: var(--light-green-bg);
+        }
+
+        .mode-card strong {
+            display: block;
+            color: var(--primary-green);
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .mode-card span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-green);
+        }
+
+        .btn-outline {
+            background-color: var(--white);
+            color: var(--primary-green);
+            border: 1.5px solid var(--primary-green);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--light-green-bg);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-bg);
+            color: var(--danger-red);
+            border: 1px solid #fecaca;
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger-red);
+            color: var(--white);
+        }
+
+        .btn-sm {
+            padding: 0.45rem 0.9rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-sm-green {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        .btn-sm-green:hover {
+            background: var(--dark-green);
+        }
+
+        .btn-sm-outline {
+            background: var(--white);
+            color: var(--primary-green);
+            border: 1px solid var(--primary-green);
+        }
+
+        .btn-sm-danger {
+            background: var(--danger-bg);
+            color: var(--danger-red);
+            border: 1px solid #fecaca;
+        }
+
+        .btn-sm-danger:hover {
+            background: var(--danger-red);
+            color: var(--white);
+        }
+
+        .member-input-card {
+            background: var(--bg-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .member-input-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 0.8rem;
+        }
+
+        @media (max-width: 520px) {
+            .member-input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .member-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .remove-member-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .add-member-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 1rem;
+            background: var(--light-green-bg);
+            border: 1px dashed var(--primary-green);
+            border-radius: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: var(--light-green-bg);
+            border: 1px solid #cce3d6;
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-box span {
+            font-size: 0.85rem;
+            color: var(--dark-green);
+            font-weight: 700;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.7rem;
+            color: var(--primary-green);
+            margin-top: 0.3rem;
+        }
+
+        .code-badge {
+            background: var(--bg-gray);
+            border: 1px dashed var(--primary-green);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: var(--primary-green);
+            font-size: 1.1rem;
+        }
+
+        .copy-btn {
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .family-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .family-header {
+            padding: 1rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: var(--white);
+            transition: 0.2s;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .family-header:hover {
+            background: var(--bg-gray);
+        }
+
+        .family-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .family-total {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: var(--primary-green);
+            flex-wrap: wrap;
+        }
+
+        .arrow-icon {
+            transition: transform 0.3s ease;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .family-item.open .arrow-icon {
+            transform: rotate(180deg);
+        }
+
+        .family-members {
+            display: none;
+            background: var(--bg-gray);
+            border-top: 1px solid var(--border-color);
+            padding: 0.8rem 1.5rem;
+        }
+
+        .family-item.open .family-members {
+            display: block;
+        }
+
+        .member-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .member-row:last-child {
+            border-bottom: none;
+        }
+
+        .status-pill {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+        }
+
+        .status-paid {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-unpaid {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .pay-option {
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .pay-option.selected {
+            border-color: var(--primary-green);
+            background: var(--light-green-bg);
+            color: var(--primary-green);
+        }
+
+        .pay-apple {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+        
+        .pay-apple.selected {
+            box-shadow: 0 0 0 3px var(--primary-green);
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .mada-badge {
+            color: #005b9f;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .receipt-box {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .check-circle {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--white);
+            margin-top: auto;
+        }
+
+        .alert-msg {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area" onclick="goHome()">
+            <div class="logo-icon">ع</div>
+            <div class="logo-text">
+                <h1>منصة عانية</h1>
+                <span>النظام الموحد لإدارة المساهمات الاجتماعية • الإصدار 7.0</span>
+            </div>
+        </div>
+        <button class="btn-home" onclick="goHome()">الرئيسية</button>
+    </header>
+
+    <main>
+        <!-- 1. الواجهة الرئيسية -->
+        <section id="sec-home" class="section active">
+            <div class="welcome-banner">
+                <h2>مرحباً بك في منصة عانية</h2>
+                <p>اختر بين أن يدفع كل شخص من أعضاء العائلة عانيته لحاله بشكل مستقل، أو أن يدفع الجميع معاً مرة واحدة</p>
+            </div>
+
+            <div class="grid-actions">
+                <div class="action-card" onclick="showSection('sec-create')">
+                    <div class="card-icon">＋</div>
+                    <h3>إنشاء غرفة عانية</h3>
+                    <p>أنشئ غرفة خاصة لمناسبتك، واحصل على رمز مشاركة ومتابعة دقيقة للعوائل والأعضاء.</p>
+                </div>
+
+                <div class="action-card" onclick="openSearchSection()">
+                    <div class="card-icon">⌕</div>
+                    <h3>البحث عن غرفة (تقديم عانية)</h3>
+                    <p>أدخل رمز الغرفة واختر الدفع لكل شخص لحاله أو دفع الجميع مرة واحدة.</p>
+                </div>
+            </div>
+
+            <!-- قائمة الغرف للرجوع السريع أو الحذف -->
+            <div class="my-rooms-card" id="home-my-rooms-box">
+                <div class="my-rooms-header">
+                    <h3>الغرف والمناسبات المسجلة</h3>
+                    <small style="color: var(--text-muted);">فتح اللوحة أو حذف الغرفة</small>
+                </div>
+                <div id="home-my-rooms-list"></div>
+            </div>
+        </section>
+
+        <!-- 2. إنشاء غرفة جديدة -->
+        <section id="sec-create" class="section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>إنشاء غرفة عانية جديدة</h3>
+                </div>
+                <div class="form-group">
+                    <label>اسم المناسبة / الغرفة</label>
+                    <input type="text" id="room-name-input" placeholder="مثال: زواج موسى محمد">
+                </div>
+                <button class="btn-primary" onclick="createRoom()">إنشاء الغرفة وإصدار الرمز</button>
+            </div>
+        </section>
+
+        <!-- 3. لوحة تحكم منشئ الغرفة -->
+        <section id="sec-admin" class="section">
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3 id="admin-room-title">زواج موسى محمد</h3>
+                        <small style="color: var(--text-muted);">لوحة تحكم الغرفة • يدعم الدفع الفردي لكل شخص والدفع الجماعي</small>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <div class="code-badge">
+                            <span>رمز الغرفة:</span>
+                            <span id="admin-room-code">------</span>
+                            <button class="copy-btn" onclick="copyRoomCode()">نسخ</button>
+                        </div>
+                        <button class="btn-danger" onclick="deleteCurrentRoom()">حذف الغرفة</button>
+                    </div>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-box">
+                        <span>إجمالي المبالغ المدفوعة</span>
+                        <strong id="admin-total-amount">0 ر.س</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>عدد العوائل المساهمة</span>
+                        <strong id="admin-total-families">0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>إجمالي الأعضاء</span>
+                        <strong id="admin-total-members">0</strong>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
+                    <h4 style="color: var(--text-main);">سجل العوائل والأعضاء</h4>
+                    <button class="btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;" onclick="simulateGuestJoin()">+ إضافة عانية / أعضاء</button>
+                </div>
+
+                <div id="families-accordion-list"></div>
+            </div>
+        </section>
+
+        <!-- 4. البحث عن غرفة برمز الدخول -->
+        <section id="sec-search" class="section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>البحث عن غرفة عانية</h3>
+                </div>
+                <div id="search-error" class="alert-msg">رمز الغرفة غير صحيح، يرجى التأكد والمحاولة مرة أخرى.</div>
+                <div class="form-group">
+                    <label>أدخل رمز الغرفة</label>
+                    <input type="text" id="search-code-input" placeholder="مثال: AN-2026" style="text-transform: uppercase;">
+                </div>
+                <button class="btn-primary" onclick="searchRoom()">دخول الغرفة</button>
+            </div>
+
+            <div class="my-rooms-card" id="search-my-rooms-box">
+                <div class="my-rooms-header">
+                    <h3>الرجوع السريع إلى الغرف</h3>
+                    <small style="color: var(--text-muted);">اضغط للفتح أو الحذف</small>
+                </div>
+                <div id="search-my-rooms-list"></div>
+            </div>
+        </section>
+
+        <!-- 5. واجهة تقديم العانية: اختيار بين (كل شخص يدفع لحاله) أو (الجميع يدفعون مرة واحدة) -->
+        <section id="sec-guest" class="section">
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3 id="guest-room-title">زواج موسى محمد</h3>
+                        <small style="color: var(--text-muted);">اختر آلية الدفع المناسبة لأعضاء العائلة</small>
+                    </div>
+                    <span style="background: var(--light-green-bg); color: var(--primary-green); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;">غرفة نشطة</span>
+                </div>
+
+                <div class="form-group">
+                    <label>اختر العائلة أو أنشئ عائلة جديدة</label>
+                    <select id="guest-family-select" onchange="toggleNewFamilyInput()">
+                        <option value="NEW">+ إنشاء عائلة جديدة</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="new-family-group">
+                    <label>اسم العائلة</label>
+                    <input type="text" id="new-family-name" placeholder="مثال: عائلة آل سعيد">
+                </div>
+
+                <label>اختر طريقة الدفع لأعضاء العائلة</label>
+                <div class="mode-selector-grid">
+                    <div class="mode-card active-mode" id="mode-individual" onclick="setPaymentMode('individual')">
+                        <strong>كل شخص يدفع لحاله</strong>
+                        <span>يدفع هذا الشخص مبلغه وحده في عملية دفع مستقلة، ويمكن إضافة شخص آخر ليدفع لحاله أيضاً.</span>
+                    </div>
+                    <div class="mode-card" id="mode-group" onclick="setPaymentMode('group')">
+                        <strong>الجميع يدفعون مرة واحدة</strong>
+                        <span>أضف عدة أعضاء من العائلة وحدد مبلغ كل عضو ثم ادفع إجمالي مبالغهم معاً في دفعة واحدة.</span>
+                    </div>
+                </div>
+
+                <div id="guest-members-container"></div>
+
+                <div class="add-member-bar" id="group-add-bar" style="display: none;">
+                    <span style="font-size: 0.92rem; color: var(--dark-green); font-weight: 700;">إضافة عضو آخر ضمن الدفعة الجماعية:</span>
+                    <button type="button" class="btn-sm btn-sm-green" onclick="addMemberRow()">+ إضافة عضو آخر</button>
+                </div>
+
+                <button class="btn-primary" id="btn-submit-guest" onclick="proceedToPayment()">الانتقال إلى الدفع</button>
+            </div>
+        </section>
+
+        <!-- 6. صفحة الدفع (Apple Pay / مدى) -->
+        <section id="sec-payment" class="section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3 id="pay-header-title">إتمام عملية الدفع</h3>
+                </div>
+
+                <div style="background: var(--bg-gray); padding: 1.2rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid var(--border-color);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span style="color: var(--text-muted);">المناسبة:</span>
+                        <strong id="pay-summary-room">-</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span style="color: var(--text-muted);">العائلة:</span>
+                        <strong id="pay-summary-family">-</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
+                        <span style="color: var(--text-muted);">نوع الدفع:</span>
+                        <strong id="pay-summary-mode" style="color: var(--primary-green);">-</strong>
+                    </div>
+                    
+                    <div style="border-top: 1px dashed var(--border-color); padding-top: 0.7rem; margin-bottom: 0.7rem;">
+                        <span style="font-size: 0.88rem; color: var(--text-muted); display: block; margin-bottom: 0.4rem;">تفاصيل الأعضاء والمبالغ:</span>
+                        <div id="pay-summary-members-list"></div>
+                    </div>
+
+                    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 0.8rem 0;">
+                    <div style="display: flex; justify-content: space-between; font-size: 1.2rem; color: var(--primary-green);">
+                        <strong>المبلغ المطلوب دفعه الآن:</strong>
+                        <strong id="pay-summary-amount">0 ر.س</strong>
+                    </div>
+                </div>
+
+                <label>اختر وسيلة الدفع</label>
+                <div class="payment-methods">
+                    <div class="pay-option pay-apple selected" id="opt-apple" onclick="selectPayMethod('apple')">
+                         Pay
+                    </div>
+                    <div class="pay-option" id="opt-mada" onclick="selectPayMethod('mada')">
+                        <span class="mada-badge">mada</span> | مدى
+                    </div>
+                </div>
+
+                <div id="mada-card-fields" style="display: none; margin-bottom: 1.5rem;">
+                    <div class="form-group">
+                        <label>رقم بطاقة مدى</label>
+                        <input type="text" placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>تاريخ الانتهاء</label>
+                            <input type="text" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label>رمز الأمان (CVV)</label>
+                            <input type="password" placeholder="***" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="confirmPayment()">تأكيد ودفع المبلغ</button>
+            </div>
+        </section>
+
+        <!-- 7. إيصال السداد -->
+        <section id="sec-receipt" class="section">
+            <div class="panel receipt-box">
+                <div class="check-circle">✓</div>
+                <h2 style="color: var(--primary-green); margin-bottom: 0.5rem;">تم سداد العانية بنجاح</h2>
+                <p id="receipt-desc" style="color: var(--text-muted); margin-bottom: 1.5rem;">شكراً لمساهمتك، تم تسجيل المساهمة بنجاح</p>
+                
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn-outline" id="btn-add-another-individual" onclick="addAnotherIndividual()">+ إضافة شخص آخر ليدفع لحاله</button>
+                    <button class="btn-outline" onclick="returnToAdminView()">الرجوع للغرفة (لوحة المنشئ)</button>
+                    <button class="btn-primary" style="width: auto;" onclick="goHome()">العودة للرئيسية</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        جميع الحقوق محفوظة &copy; منصة عانية 2026 - خدمة تنظيم المساهمات الاجتماعية
+    </footer>
+
+    <script>
+        let roomsDB = JSON.parse(localStorage.getItem('ania_rooms')) || {};
+        let currentRoomCode = null;
+        let currentPaymentMode = 'individual'; // 'individual' أو 'group'
+        let pendingContribution = null;
+        let selectedPaymentMethod = 'apple';
+
+        if (!localStorage.getItem('ania_initialized')) {
+            roomsDB['AN-2026'] = {
+                code: 'AN-2026',
+                name: 'زواج موسى محمد',
+                families: {
+                    'عائلة آل أحمد': [
+                        { name: 'سعد أحمد', amount: 500, paid: true },
+                        { name: 'خالد أحمد', amount: 300, paid: false }
+                    ],
+                    'عائلة القحطاني': [
+                        { name: 'فهد القحطاني', amount: 1000, paid: true }
+                    ]
+                }
+            };
+            localStorage.setItem('ania_initialized', 'true');
+            saveDB();
+        }
+
+        function saveDB() {
+            localStorage.setItem('ania_rooms', JSON.stringify(roomsDB));
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goHome() {
+            document.getElementById('search-error').style.display = 'none';
+            renderMyRoomsLists();
+            showSection('sec-home');
+        }
+
+        function openSearchSection() {
+            document.getElementById('search-error').style.display = 'none';
+            document.getElementById('search-code-input').value = '';
+            renderMyRoomsLists();
+            showSection('sec-search');
+        }
+
+        function renderMyRoomsLists() {
+            const allCodes = Object.keys(roomsDB);
+            const homeBox = document.getElementById('home-my-rooms-box');
+            const searchBox = document.getElementById('search-my-rooms-box');
+            const homeList = document.getElementById('home-my-rooms-list');
+            const searchList = document.getElementById('search-my-rooms-list');
+
+            if (allCodes.length === 0) {
+                homeBox.style.display = 'none';
+                searchBox.style.display = 'none';
+                return;
+            }
+
+            homeBox.style.display = 'block';
+            searchBox.style.display = 'block';
+
+            const html = allCodes.map(code => {
+                const r = roomsDB[code];
+                const famCount = Object.keys(r.families).length;
+                return `
+                    <div class="my-room-item">
+                        <div class="room-meta">
+                            <strong>${r.name}</strong>
+                            <span>رمز الغرفة: <b style="color: var(--primary-green);">${r.code}</b> • عدد العوائل: ${famCount}</span>
+                        </div>
+                        <div class="room-actions-btns">
+                            <button class="btn-sm btn-sm-outline" onclick="enterGuestByCode('${r.code}')">+ تقديم عانية</button>
+                            <button class="btn-sm btn-sm-green" onclick="openAdminRoom('${r.code}')">فتح لوحة المنشئ</button>
+                            <button class="btn-sm btn-sm-danger" onclick="deleteRoomByCode('${r.code}')">حذف الغرفة</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            homeList.innerHTML = html;
+            searchList.innerHTML = html;
+        }
+
+        function deleteRoomByCode(code) {
+            const room = roomsDB[code];
+            if (!room) return;
+
+            const confirmed = confirm(`هل أنت متأكد من حذف غرفة "${room.name}" (${code})؟`);
+            if (!confirmed) return;
+
+            delete roomsDB[code];
+            saveDB();
+
+            if (currentRoomCode === code) {
+                currentRoomCode = null;
+            }
+
+            renderMyRoomsLists();
+            if (document.getElementById('sec-admin').classList.contains('active')) {
+                goHome();
+            }
+        }
+
+        function deleteCurrentRoom() {
+            if (!currentRoomCode) return;
+            deleteRoomByCode(currentRoomCode);
+        }
+
+        function openAdminRoom(code) {
+            currentRoomCode = code;
+            renderAdminDashboard();
+            showSection('sec-admin');
+        }
+
+        function enterGuestByCode(code, preselectedFamily = null) {
+            currentRoomCode = code;
+            setupGuestView(preselectedFamily);
+            showSection('sec-guest');
+        }
+
+        function createRoom() {
+            const roomName = document.getElementById('room-name-input').value.trim();
+            if (!roomName) {
+                alert('يرجى إدخال اسم الغرفة أولاً');
+                return;
+            }
+
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const code = `AN-${randomNum}`;
+
+            roomsDB[code] = {
+                code: code,
+                name: roomName,
+                families: {}
+            };
+            saveDB();
+
+            currentRoomCode = code;
+            document.getElementById('room-name-input').value = '';
+            renderAdminDashboard();
+            showSection('sec-admin');
+        }
+
+        function renderAdminDashboard() {
+            const room = roomsDB[currentRoomCode];
+            if (!room) return;
+
+            document.getElementById('admin-room-title').innerText = room.name;
+            document.getElementById('admin-room-code').innerText = room.code;
+
+            const listContainer = document.getElementById('families-accordion-list');
+            listContainer.innerHTML = '';
+
+            let paidTotal = 0;
+            let totalMembersCount = 0;
+            const familyNames = Object.keys(room.families);
+
+            if (familyNames.length === 0) {
+                listContainer.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 2rem 0;">لا توجد مساهمات مسجلة حتى الآن. شارك رمز الغرفة مع المدعوين.</p>`;
+            }
+
+            familyNames.forEach((famName) => {
+                const members = room.families[famName];
+                const famPaidTotal = members.filter(m => m.paid !== false).reduce((sum, m) => sum + Number(m.amount), 0);
+                paidTotal += famPaidTotal;
+                totalMembersCount += members.length;
+
+                const encodedFamName = encodeURIComponent(famName);
+
+                let membersHTML = members.map((m, mIdx) => {
+                    const isPaid = m.paid !== false;
+                    return `
+                        <div class="member-row">
+                            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                <strong>${m.name}</strong>
+                                <span class="status-pill ${isPaid ? 'status-paid' : 'status-unpaid'}">${isPaid ? 'مدفوع' : 'لم يدفع بعد'}</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                <strong style="color: var(--primary-green);">${Number(m.amount).toLocaleString()} ر.س</strong>
+                                ${!isPaid ? `<button type="button" class="btn-sm btn-sm-green" onclick="payExistingMemberSolo(decodeURIComponent('${encodedFamName}'), ${mIdx})">دفع لحاله</button>` : ''}
+                                <button type="button" class="remove-member-btn" onclick="deleteMemberFromFamily(decodeURIComponent('${encodedFamName}'), ${mIdx})">حذف</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const famCard = document.createElement('div');
+                famCard.className = 'family-item open';
+                famCard.innerHTML = `
+                    <div class="family-header" onclick="this.parentElement.classList.toggle('open')">
+                        <div class="family-title">
+                            <span>${famName}</span>
+                            <small style="color: var(--text-muted); font-weight: 400;">(${members.length} أعضاء)</small>
+                        </div>
+                        <div class="family-total">
+                            <button type="button" class="btn-sm btn-sm-outline" onclick="event.stopPropagation(); enterGuestByCode('${room.code}', decodeURIComponent('${encodedFamName}'))">+ إضافة أعضاء</button>
+                            <span>${famPaidTotal.toLocaleString()} ر.س</span>
+                            <span class="arrow-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="family-members">
+                        ${membersHTML}
+                    </div>
+                `;
+                listContainer.appendChild(famCard);
+            });
+
+            document.getElementById('admin-total-amount').innerText = `${paidTotal.toLocaleString()} ر.س`;
+            document.getElementById('admin-total-families').innerText = familyNames.length;
+            document.getElementById('admin-total-members').innerText = totalMembersCount;
+        }
+
+        function payExistingMemberSolo(famName, memberIndex) {
+            const room = roomsDB[currentRoomCode];
+            if (!room || !room.families[famName]) return;
+            const member = room.families[famName][memberIndex];
+            if (!member) return;
+
+            pendingContribution = {
+                mode: 'individual',
+                existingIndex: memberIndex,
+                roomCode: currentRoomCode,
+                familyName: famName,
+                members: [{ name: member.name, amount: Number(member.amount) }],
+                totalAmount: Number(member.amount)
+            };
+
+            renderPaymentSummary(room.name, famName, 'دفع مستقل لشخص واحد', [{ name: member.name, amount: Number(member.amount) }], Number(member.amount));
+            showSection('sec-payment');
+        }
+
+        function deleteMemberFromFamily(famName, memberIndex) {
+            const room = roomsDB[currentRoomCode];
+            if (!room || !room.families[famName]) return;
+
+            const member = room.families[famName][memberIndex];
+            if (!confirm(`حذف "${member.name}" من ${famName}؟`)) return;
+
+            room.families[famName].splice(memberIndex, 1);
+            if (room.families[famName].length === 0) {
+                delete room.families[famName];
+            }
+            saveDB();
+            renderAdminDashboard();
+        }
+
+        function copyRoomCode() {
+            navigator.clipboard.writeText(currentRoomCode);
+            alert('تم نسخ رمز الغرفة: ' + currentRoomCode);
+        }
+
+        function searchRoom() {
+            const inputCode = document.getElementById('search-code-input').value.trim().toUpperCase();
+            const errorBox = document.getElementById('search-error');
+
+            if (roomsDB[inputCode]) {
+                errorBox.style.display = 'none';
+                currentRoomCode = inputCode;
+                setupGuestView();
+                showSection('sec-guest');
+            } else {
+                errorBox.style.display = 'block';
+            }
+        }
+
+        function simulateGuestJoin() {
+            setupGuestView();
+            showSection('sec-guest');
+        }
+
+        function setPaymentMode(mode) {
+            currentPaymentMode = mode;
+            document.getElementById('mode-individual').classList.toggle('active-mode', mode === 'individual');
+            document.getElementById('mode-group').classList.toggle('active-mode', mode === 'group');
+            document.getElementById('group-add-bar').style.display = (mode === 'group') ? 'flex' : 'none';
+            document.getElementById('btn-submit-guest').innerText = (mode === 'individual')
+                ? 'دفع مبلغ هذا الشخص لحاله'
+                : 'دفع إجمالي الأعضاء مرة واحدة';
+
+            const membersContainer = document.getElementById('guest-members-container');
+            membersContainer.innerHTML = '';
+            addMemberRow();
+        }
+
+        function setupGuestView(preselectedFamily = null) {
+            const room = roomsDB[currentRoomCode];
+            document.getElementById('guest-room-title').innerText = room.name;
+
+            const select = document.getElementById('guest-family-select');
+            select.innerHTML = '<option value="NEW">+ إنشاء عائلة جديدة</option>';
+
+            Object.keys(room.families).forEach(fam => {
+                const opt = document.createElement('option');
+                opt.value = fam;
+                opt.innerText = fam;
+                select.appendChild(opt);
+            });
+
+            if (preselectedFamily && room.families[preselectedFamily]) {
+                select.value = preselectedFamily;
+            } else {
+                select.value = 'NEW';
+            }
+
+            toggleNewFamilyInput();
+            setPaymentMode(currentPaymentMode);
+        }
+
+        function addMemberRow() {
+            const container = document.getElementById('guest-members-container');
+            const index = container.children.length + 1;
+            const isGroup = currentPaymentMode === 'group';
+
+            const rowDiv = document.createElement('div');
+            rowDiv.className = 'member-input-card';
+            rowDiv.innerHTML = `
+                <div class="member-card-top">
+                    <span class="member-label-num">${isGroup ? 'العضو رقم ' + index : 'بيانات الشخص (دفع مستقل لحاله)'}</span>
+                    ${(isGroup && index > 1) ? '<button type="button" class="remove-member-btn" onclick="removeMemberRow(this)">حذف</button>' : ''}
+                </div>
+                <div class="member-input-grid">
+                    <div>
+                        <input type="text" class="member-name-input" placeholder="اسم العضو (مثال: عبدالله محمد)">
+                    </div>
+                    <div>
+                        <input type="number" class="member-amount-input" placeholder="المبلغ (ر.س)" min="1">
+                    </div>
+                </div>
+            `;
+            container.appendChild(rowDiv);
+        }
+
+        function removeMemberRow(btn) {
+            const card = btn.closest('.member-input-card');
+            card.remove();
+            const cards = document.querySelectorAll('#guest-members-container .member-input-card');
+            cards.forEach((c, idx) => {
+                c.querySelector('.member-label-num').innerText = `العضو رقم ${idx + 1}`;
+            });
+        }
+
+        function toggleNewFamilyInput() {
+            const val = document.getElementById('guest-family-select').value;
+            document.getElementById('new-family-group').style.display = (val === 'NEW') ? 'block' : 'none';
+        }
+
+        function renderPaymentSummary(roomName, familyName, modeLabel, membersList, totalAmount) {
+            document.getElementById('pay-summary-room').innerText = roomName;
+            document.getElementById('pay-summary-family').innerText = familyName;
+            document.getElementById('pay-summary-mode').innerText = modeLabel;
+
+            const summaryMembersContainer = document.getElementById('pay-summary-members-list');
+            summaryMembersContainer.innerHTML = membersList.map(m => `
+                <div style="display: flex; justify-content: space-between; font-size: 0.92rem; padding: 3px 0;">
+                    <span>• ${m.name}</span>
+                    <strong>${Number(m.amount).toLocaleString()} ر.س</strong>
+                </div>
+            `).join('');
+
+            document.getElementById('pay-summary-amount').innerText = `${Number(totalAmount).toLocaleString()} ر.س`;
+        }
+
+        function proceedToPayment() {
+            const selectVal = document.getElementById('guest-family-select').value;
+            const familyName = (selectVal === 'NEW') 
+                ? document.getElementById('new-family-name').value.trim() 
+                : selectVal;
+
+            if (!familyName) {
+                alert('يرجى اختيار العائلة أو إدخال اسم عائلة جديدة');
+                return;
+            }
+
+            const memberCards = document.querySelectorAll('#guest-members-container .member-input-card');
+            const membersList = [];
+            let totalAmount = 0;
+
+            for (let card of memberCards) {
+                const name = card.querySelector('.member-name-input').value.trim();
+                const amount = Number(card.querySelector('.member-amount-input').value);
+
+                if (!name || !amount || amount <= 0) {
+                    alert('يرجى إدخال اسم العضو والمبلغ بشكل صحيح');
+                    return;
+                }
+
+                membersList.push({ name, amount });
+                totalAmount += amount;
+            }
+
+            const modeLabel = (currentPaymentMode === 'individual')
+                ? 'كل شخص يدفع لحاله (دفع مستقل)'
+                : 'الجميع يدفعون مرة واحدة (دفع جماعي)';
+
+            pendingContribution = {
+                mode: currentPaymentMode,
+                existingIndex: null,
+                roomCode: currentRoomCode,
+                familyName: familyName,
+                members: membersList,
+                totalAmount: totalAmount
+            };
+
+            const room = roomsDB[currentRoomCode];
+            renderPaymentSummary(room.name, familyName, modeLabel, membersList, totalAmount);
+            showSection('sec-payment');
+        }
+
+        function selectPayMethod(method) {
+            selectedPaymentMethod = method;
+            document.getElementById('opt-apple').classList.toggle('selected', method === 'apple');
+            document.getElementById('opt-mada').classList.toggle('selected', method === 'mada');
+            document.getElementById('mada-card-fields').style.display = (method === 'mada') ? 'block' : 'none';
+        }
+
+        function confirmPayment() {
+            if (!pendingContribution) return;
+
+            const { mode, existingIndex, roomCode, familyName, members, totalAmount } = pendingContribution;
+            const room = roomsDB[roomCode];
+
+            if (!room.families[familyName]) {
+                room.families[familyName] = [];
+            }
+
+            if (mode === 'individual' && existingIndex !== null && room.families[familyName][existingIndex]) {
+                room.families[familyName][existingIndex].paid = true;
+                room.families[familyName][existingIndex].amount = members[0].amount;
+            } else {
+                members.forEach(m => {
+                    room.families[familyName].push({
+                        name: m.name,
+                        amount: m.amount,
+                        paid: true
+                    });
+                });
+            }
+
+            saveDB();
+
+            if (mode === 'individual') {
+                const solo = members[0];
+                document.getElementById('receipt-desc').innerText =
+                    `تم دفع مبلغ (${Number(solo.amount).toLocaleString()} ر.س) لحساب (${solo.name}) لحاله ضمن ${familyName}.`;
+                document.getElementById('btn-add-another-individual').style.display = 'inline-block';
+            } else {
+                document.getElementById('receipt-desc').innerText =
+                    `تم دفع إجمالي (${Number(totalAmount).toLocaleString()} ر.س) لعدد (${members.length}) أعضاء من ${familyName} مرة واحدة.`;
+                document.getElementById('btn-add-another-individual').style.display = 'none';
+            }
+
+            document.getElementById('new-family-name').value = '';
+            pendingContribution = null;
+
+            showSection('sec-receipt');
+        }
+
+        function addAnotherIndividual() {
+            currentPaymentMode = 'individual';
+            setupGuestView();
+            showSection('sec-guest');
+        }
+
+        function returnToAdminView() {
+            renderAdminDashboard();
+            showSection('sec-admin');
+        }
+
+        renderMyRoomsLists();
+    </script>
+</body>
+</html>
